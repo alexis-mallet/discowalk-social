@@ -54,12 +54,12 @@ export default {
       fr: 'Mais ce soir, au café Voisin…', en: 'But tonight, at the Café Voisin…',
       cam: { from: [3, 2.2, 3.4], to: [2.2, 2.0, 2.6], look: [-0.5, 1.0, -0.5], fov: 50 },
       build: ({ K, scene }) => { const c = cafe(K, scene); return { update: (t) => c.guests.children.forEach((p, i) => p.pose({ sit: true, armR: -1.2 + Math.sin(t * 3 + i) * 0.2, nod: Math.sin(t * 2 + i) * 0.05 })) }; } },
-    { dur: 3.2, year: '1870', place: 'Le menu', amb: 'room', sfx: [[0.4, 'paper']],
+    { dur: 3.2, year: '1870', place: 'Le menu', amb: 'room', subBg: true, sfx: [[0.4, 'paper']],
       fr: 'Au menu : consommé <g>d’éléphant.</g>', en: 'On the menu: elephant consommé.',
       subTop: 1400, subBg: true, cam: { from: [0, 1.36, 0.25], to: [0, 1.28, 0.18], look: [0, 0.8, -0.1], fov: 40 },
       build: ({ K, scene }) => { cafe(K, scene, { n: 0 }); const m = K.plane(0.46, 0.7, menuTex(K, 1), 0, 0.81, 0); m.rotation.x = -Math.PI / 2; scene.add(m);
         scene.add(K.group(K.cyl(0.6, 0.6, 0.05, 0xf3efe7, 0, 0.78, 0, 16))); return {}; } },
-    { dur: 3.2, year: '1870', place: 'Le menu', amb: 'room',
+    { dur: 3.2, year: '1870', place: 'Le menu', amb: 'room', subBg: true,
       fr: 'Civet de <g>kangourou.</g> Chat flanqué de <g>rats.</g>', en: 'Kangaroo stew. Cat with a side of rats.',
       subTop: 1400, subBg: true, cam: { from: [0, 1.25, 0.4], to: [0, 1.18, 0.33], look: [0, 0.8, 0.05], fov: 40 },
       build: ({ K, scene }) => { cafe(K, scene, { n: 0 }); const m = K.plane(0.46, 0.7, menuTex(K, 2), 0, 0.81, 0); m.rotation.x = -Math.PI / 2; scene.add(m);
