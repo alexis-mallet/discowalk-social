@@ -54,6 +54,7 @@ function setText(s) {
   sub.fr.innerHTML = s.fr ? words(s.fr).map(w => `<span class="w${w.g ? ' g' : ''}">${w.t} </span>`).join('') : '';
   sub.en.textContent = s.en ?? '';
   if (s.subTop) sub.box.style.top = s.subTop + 'px'; else sub.box.style.top = '1240px';
+  Object.assign(sub.box.style, s.subBg ? { background: 'rgba(28,14,10,.84)', borderRadius: '26px', padding: '26px 30px' } : { background: 'none', padding: '0' });
 }
 
 window.__duration = total;

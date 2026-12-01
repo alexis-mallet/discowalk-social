@@ -22,7 +22,7 @@ export default {
       build: ({ K, scene }) => { const s = seine(K, scene); const w = K.crowd(9, { area: [-5, 5, -8, 6], face: Math.PI, spread: 6, seed: 3 }); w.position.y = -1.5; scene.add(w);
         return { update: (t) => { s.sn.animate(t); w.children.forEach((p, i) => p.pose({ walk: t * 6 + i, stride: 0.3 })); } }; } },
     { dur: 3.2, year: '1879', place: '10 décembre · Montsouris', amb: 'wind',
-      fr: 'Ce matin, il fait <g>−23,9 °C</g> à Paris.', en: 'This morning, it is −23.9 °C in Paris.',
+      subBg: true, fr: 'Ce matin, il fait <g>−23,9 °C</g> à Paris.', en: 'This morning, it is −23.9 °C in Paris.',
       cam: { from: [0, 1.25, 2.6], to: [0, 1.25, 2.2], look: [0, 0.85, 0], fov: 42 },
       build: ({ K, scene }) => {
         K.world(scene, { bg: 0xcfd8de, fogColor: 0xcfd8de, near: 6, far: 30, hemi: 1.4, sun: 1.5, sunPos: [-3, 6, 6], shadowSize: 5 });
