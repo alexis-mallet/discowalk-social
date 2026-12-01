@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Discowalk studio</title>
+<style>
+  @font-face { font-family: 'Inter'; src: local('Inter'); }
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Inter', sans-serif; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%); }
+  #hud { position: absolute; left: 62px; top: 232px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  #hud .city { font-weight: 600; font-size: 30px; letter-spacing: 4px; }
+  #hud .year { font-weight: 200; font-size: 168px; line-height: 1; margin: 10px 0 8px -6px; letter-spacing: -8px; font-family: 'Inter Display', 'Inter'; }
+  #hud .place { font-weight: 700; font-size: 34px; letter-spacing: 3px; text-transform: uppercase; }
+  #hud .tags { margin-top: 18px; display: flex; gap: 12px; }
+  #hud .tag { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 21px; letter-spacing: 2px; padding: 5px 10px; border: 2px solid #e2b04a; color: #fff; text-transform: uppercase; }
+  #hud .tag.part { background: #e2b04a; color: #2a1a0e; }
+  #hook { position: absolute; left: 70px; right: 70px; top: 880px; display: flex; justify-content: center; }
+  #hook .bubble { background: rgba(28,14,10,.86); border-radius: 26px; padding: 36px 48px; max-width: 900px; color: #fff; font-weight: 800; font-size: 72px; line-height: 1.12; text-align: center; letter-spacing: -1.5px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  #sub { position: absolute; left: 70px; right: 70px; top: 1240px; text-align: center; }
+  #sub .speaker { display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 24px; letter-spacing: 3px; color: #2a1a0e; background: #e2b04a; padding: 6px 14px; margin-bottom: 18px; border-radius: 4px; }
+  #sub .fr { color: #fff; font-weight: 800; font-size: 66px; line-height: 1.13; letter-spacing: -1px;
+    text-shadow: 0 0 2px rgba(0,0,0,.9), 0 3px 0 rgba(0,0,0,.55), 0 6px 26px rgba(0,0,0,.55); }
+  #sub .fr.quote { font-style: italic; }
+  #sub .en { margin-top: 16px; color: #fff; font-weight: 500; font-size: 31px; opacity: .92; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+  .g { color: #f0c05a; }
+  .w { display: inline-block; white-space: pre; }
+  #end { position: absolute; inset: 0; background: #3b2417; display: none; color: #fff; text-align: center; }
+  #end .kicker { position: absolute; top: 600px; left: 0; right: 0; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #e2b04a; font-size: 34px; letter-spacing: 6px; }
+  #end .q { position: absolute; top: 680px; left: 90px; right: 90px; font-family: 'Liberation Serif', 'DejaVu Serif', serif; font-size: 92px; line-height: 1.12; }
+  #end .q i, #end .sig i { color: #e2b04a; }
+  #end .sig { position: absolute; top: 1220px; left: 0; right: 0; font-family: 'Liberation Serif', serif; font-size: 58px; line-height: 1.25; }
+  #end .logo { position: absolute; top: 1430px; left: 0; right: 0; font-weight: 800; font-size: 64px; letter-spacing: -1px; }
+  #end .logo span { color: #e2b04a; }
+  #end .path { position: absolute; top: 1530px; left: 50%; transform: translateX(-50%); }
+  #flash { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="vignette"></div>
+  <div id="hud"><div class="city"></div><div class="year"></div><div class="place"></div><div class="tags"></div></div>
+  <div id="hook"><div class="bubble"></div></div>
+  <div id="sub"><div class="speaker"></div><div class="fr"></div><div class="en"></div></div>
+  <div id="end"><div class="kicker"></div><div class="q"></div><div class="sig"></div><div class="logo">disco<span>walk</span></div>
+    <svg class="path" width="260" height="40" viewBox="0 0 260 40"><path d="M10 30 Q 70 0 130 20 T 240 14" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/><circle cx="244" cy="14" r="9" fill="#e2b04a"/></svg>
+  </div>
+  <div id="flash"></div>
+</div>
+<script type="module" src="./engine.js"></script>
+</body>
+</html>
