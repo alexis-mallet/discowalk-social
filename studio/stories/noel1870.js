@@ -24,7 +24,7 @@ function cafe(K, scene, o = {}) {
 
 export default {
   id: 'noel1870',
-  hook: 'Et si tu réveillonnais dans Paris… <g>assiégé</g> ?',
+  hook: 'Et si on te servait <g>de l’éléphant</g> pour Noël ?',
   shots: [
     { dur: 3.0, year: '1870', place: '25 décembre · café Voisin', amb: 'room',
       cam: { from: [0, 1.6, 0.9], to: [0, 1.4, 0.6], look: [0, 0.8, -0.05], fov: 44 },

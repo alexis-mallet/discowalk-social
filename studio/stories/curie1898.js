@@ -24,7 +24,7 @@ function hangar(K, scene, o = {}) {
 
 export default {
   id: 'curie1898',
-  hook: 'Et si tu travaillais avec <g>Marie Curie</g> ?',
+  hook: 'Et si tu découvrais <g>le radium</g> dans un hangar qui fuit ?',
   shots: [
     { dur: 3.0, year: '1898', place: 'Rue Lhomond · le hangar', amb: 'fire',
       cam: { from: [-0.2, 1.5, 2.6], to: [-0.8, 1.45, 1.6], look: [-2.2, 0.75, -1.7], fov: 50 },

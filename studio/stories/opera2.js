@@ -26,7 +26,7 @@ function phantom(K, scene) {
 }
 
 export default {
-  id: 'opera2', part: 2,
+  id: 'opera2',
   hook: 'Et si tu écrivais <g>Le Fantôme de l’Opéra</g> ?',
   shots: [
     { dur: 3.0, year: '1909', place: 'Paris · ton bureau', amb: 'room',
