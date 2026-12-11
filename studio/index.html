@@ -35,6 +35,16 @@
   #end .logo { position: absolute; top: 1430px; left: 0; right: 0; font-weight: 800; font-size: 64px; letter-spacing: -1px; }
   #end .logo span { color: #e2b04a; }
   #end .path { position: absolute; top: 1530px; left: 50%; transform: translateX(-50%); }
+  #pin { position: absolute; top: 120px; left: 0; right: 0; display: none; justify-content: center; }
+  #pin .p { display: flex; align-items: center; gap: 18px; background: rgba(28,14,10,.86); border: 3px solid #e2b04a; border-radius: 22px; padding: 14px 28px 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  #pin .m { width: 64px; height: 64px; border-radius: 50%; background: #e2b04a; color: #2a1a0e; font-weight: 800; font-size: 42px; display: flex; align-items: center; justify-content: center; }
+  #pin .t { color: #fff; font-weight: 800; font-size: 38px; line-height: 1.05; letter-spacing: -0.5px; }
+  #pin .s { color: #e2b04a; font-weight: 600; font-size: 25px; letter-spacing: 1px; margin-top: 4px; }
+  #cover { position: absolute; left: 60px; right: 60px; top: 640px; display: none; flex-direction: column; align-items: center; text-align: center; }
+  #cover .ctag { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 30px; letter-spacing: 4px; color: #fff; background: #b23a2c; padding: 8px 22px; border-radius: 30px; margin-bottom: 22px; }
+  #cover .ctitle { color: #fff; font-weight: 900; font-size: 104px; line-height: 1.02; letter-spacing: -3px; text-shadow: 0 0 3px rgba(0,0,0,.9), 0 5px 0 rgba(0,0,0,.5), 0 10px 40px rgba(0,0,0,.6); }
+  #end .send { position: absolute; top: 1180px; left: 110px; right: 110px; font-weight: 700; font-size: 46px; line-height: 1.2; color: #fff; opacity: .95; }
+  #end .send b { color: #e2b04a; }
   #flash { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 </style>
 <script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
@@ -44,9 +54,11 @@
   <canvas id="gl" width="1080" height="1920"></canvas>
   <div id="vignette"></div>
   <div id="hud"><div class="city"></div><div class="year"></div><div class="place"></div><div class="tags"></div></div>
+  <div id="pin"><div class="p"><div class="m">M</div><div><div class="t"></div><div class="s"></div></div></div></div>
+  <div id="cover"><div class="ctag"></div><div class="ctitle"></div></div>
   <div id="hook"><div class="bubble"></div></div>
   <div id="sub"><div class="speaker"></div><div class="fr"></div><div class="en"></div></div>
-  <div id="end"><div class="kicker"></div><div class="q"></div><div class="sig"></div><div class="logo">disco<span>walk</span></div>
+  <div id="end"><div class="kicker"></div><div class="q"></div><div class="sig"></div><div class="send"></div><div class="logo">disco<span>walk</span></div>
     <svg class="path" width="260" height="40" viewBox="0 0 260 40"><path d="M10 30 Q 70 0 130 20 T 240 14" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/><circle cx="244" cy="14" r="9" fill="#e2b04a"/></svg>
   </div>
   <div id="flash"></div>

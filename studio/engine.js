@@ -17,8 +17,8 @@ const total = acc + END;
 
 // words: "Le <g>Louvre</g> est fermé" -> [{t,g}]
 function words(str) {
-  const out = []; const re = /<g>(.*?)<\/g>|([^<]+)/g; let m;
-  while ((m = re.exec(str))) { const gold = !!m[1]; (m[1] ?? m[2]).split(/(\s+)/).forEach(w => { if (w.trim()) out.push({ t: w, g: gold }); }); }
+  const out = []; str = str.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); const re = /<g>(.*?)<\/g>|([^<]+)/g; let m;
+  while ((m = re.exec(str))) { const gold = !!m[1]; (m[1] ?? m[2]).split(/([ \t\n]+)/).forEach(w => { if (!w.trim()) return; if (w[0] === '\u00a0' && out.length) { const pv = out[out.length - 1]; pv.t += pv.g === gold ? w : (gold ? '<span class="g">' + w + '</span>' : '<span style="color:#fff">' + w + '</span>'); return; } out.push({ t: w, g: gold }); }); }
   return out;
 }
 const $ = (s) => document.querySelector(s);
@@ -29,7 +29,12 @@ const end = $('#end');
 hud.tags.innerHTML = (story.part ? `<span class="tag part">PARTIE ${story.part}</span>` : '') + `<span class="tag">D'APRÈS UNE HISTOIRE VRAIE</span>`;
 end.querySelector('.kicker').textContent = story.end.kicker;
 end.querySelector('.q').innerHTML = story.end.q.replace(/ ([?!:])/g, '&nbsp;$1');
-end.querySelector('.sig').innerHTML = 'Parcours ta ville,<br><i>collectionne l’histoire.</i>';
+end.querySelector('.sig').innerHTML = story.end.send ? '' : 'Parcours ta ville,<br><i>collectionne l’histoire.</i>';
+end.querySelector('.send').innerHTML = story.end.send ?? '';
+if (story.end.send) { end.querySelector('.logo').style.visibility = 'hidden'; end.querySelector('.path').style.visibility = 'hidden'; }
+const pin = $('#pin'), cover = $('#cover');
+if (story.pin) { pin.style.display = 'flex'; pin.querySelector('.m').textContent = story.pin.icon ?? 'M'; pin.querySelector('.t').textContent = story.pin.t; pin.querySelector('.s').textContent = story.pin.s ?? ''; }
+if (story.cover) { cover.querySelector('.ctag').textContent = story.cover.tag; cover.querySelector('.ctag').style.background = story.cover.color ?? '#b23a2c'; cover.querySelector('.ctitle').innerHTML = story.cover.title; }
 hook.b.innerHTML = words(story.hook).map(w => `<span class="w${w.g ? ' g' : ''}">${w.t} </span>`).join('');
 
 let built = new Map(); let curText = -1;
@@ -60,13 +65,14 @@ function setText(s) {
 window.__duration = total;
 window.__frame = async (t) => {
   if (t >= total - END) {
-    end.style.display = 'block';
+    end.style.display = 'block'; pin.style.display = 'none'; cover.style.display = 'none';
     const lt = t - (total - END);
     const ap = (el, d) => { const k = K.clamp01((lt - d) / 0.45); el.style.opacity = k; el.style.transform = `translateY(${(1 - K.ease(k)) * 30}px)`; };
-    ap(end.querySelector('.kicker'), 0.05); ap(end.querySelector('.q'), 0.25); ap(end.querySelector('.sig'), 1.2); ap(end.querySelector('.logo'), 1.6); ap(end.querySelector('.path'), 1.8);
+    ap(end.querySelector('.kicker'), 0.05); ap(end.querySelector('.q'), 0.25); ap(end.querySelector('.sig'), 1.2); ap(end.querySelector('.send'), 0.9); ap(end.querySelector('.logo'), 1.6); ap(end.querySelector('.path'), 1.8);
     return;
   }
   end.style.display = 'none';
+  if (story.pin) pin.style.display = 'flex';
   let s = shots[shots.length - 1]; for (const x of shots) if (t >= x.start && t < x.start + x.dur) { s = x; break; }
   const lt = t - s.start, p = lt / s.dur;
   setText(s);
@@ -85,6 +91,8 @@ window.__frame = async (t) => {
   // hook bubble / subtitles
   const isHook = s.i === 0 && story.hook;
   hook.box.style.display = isHook ? 'flex' : 'none';
+  const showCover = isHook && story.cover; cover.style.display = showCover ? 'flex' : 'none'; $('#hud').style.display = showCover ? 'none' : 'block';
+  if (showCover) { const k = K.clamp01(lt / 0.25); cover.style.transform = `scale(${1.15 - 0.15 * K.ease(k)})`; }
   sub.box.style.display = isHook ? 'none' : 'block';
   const ws = (isHook ? hook.b : sub.fr).querySelectorAll('.w');
   const startW = isHook ? 0.0 : 0.12, per = isHook ? 0.0 : Math.min(0.11, 0.9 / Math.max(1, ws.length));
