@@ -1,0 +1,40 @@
+// Format « Tu passes par… » : la Bièvre, rivière enterrée (Les Gobelins).
+// Sources : Wikipédia « Bièvre (rivière) » (tanneries et teinturiers dont les Gobelins, couverture progressive, entièrement recouverte dans Paris en 1912).
+import * as J from './_jan.js';
+import * as D from './_dec.js';
+export default {
+  id: 'bievre',
+  pin: { t: 'Métro Les Gobelins', s: 'Paris 13e' },
+  hook: 'Tu passes par <g>Les Gobelins</g> ? Une rivière coule <g>sous tes pieds.</g>',
+  shots: [
+    { dur: 3.2, year: '2026', place: 'Avenue des Gobelins', amb: 'street',
+      cam: { from: [4, 1.7, 12], to: [3.2, 1.7, 9], look: [-3.5, 2.2, 0], fov: 52 },
+      build: ({ K, scene }) => { const s = D.modernStreet(K, scene, { seed: 13 }); const t = D.metroTotem(K, 'LES GOBELINS'); K.at(t, -7.6, 0, 1, Math.PI / 2); scene.add(t); return { update: s.update }; } },
+    { dur: 3.3, year: '2026', place: 'Sous la chaussée', amb: 'cave',
+      fr: 'Elle s’appelle <g>la Bièvre.</g>', en: 'It is called the Bièvre.',
+      cam: { from: [5, 1.5, 42], to: [2.5, -0.5, 36], look: [0, -1.8, 22], fov: 50 },
+      build: ({ K, scene }) => { J.bievre(K, scene); K.pointLight(scene, 0x8ab0c0, 3, 0, -1.6, 26, 12); return {}; } },
+    { dur: 3.2, year: '1500', place: 'Faubourg Saint-Marcel', amb: 'wind',
+      fr: 'Avant, elle coule <g>à l’air libre.</g>', en: 'Back then, it flows in the open.',
+      cam: { from: [0, 4, 24], to: [0, 3.5, 18], look: [0, 0, 0], fov: 50 },
+      build: ({ K, scene }) => { J.bievreOld(K, scene); return {}; } },
+    { dur: 3.3, year: '1500', place: 'Les Gobelins', amb: 'crowd',
+      fr: 'Tanneurs et teinturiers y lavent <g>peaux et tissus.</g>', en: 'Tanners and dyers wash hides and cloth in it.',
+      cam: { from: [3, 2.2, 8], to: [2.4, 2.2, 6], look: [0, 1.2, -2], fov: 48 },
+      build: ({ K, scene }) => { const s = J.bievreOld(K, scene, { dirty: true }); const w = K.person({ coat: 0x5a4636, apron: true }); K.at(w, 2.2, 0, 0, -Math.PI / 2); scene.add(w); return { update: (t) => { w.pose({ armL: -1 + Math.sin(t * 3) * 0.4, armR: -1 + Math.cos(t * 3) * 0.4 }); s.hides.forEach((h, i) => h.rotation.x = Math.sin(t * 2 + i) * 0.1); } }; } },
+    { dur: 3.2, year: '1850', place: 'La Bièvre', amb: 'wind',
+      subBg: true, fr: 'L’eau devient un égout <g>à ciel ouvert.</g>', en: 'The water becomes an open sewer.',
+      cam: { from: [-2, 1.2, 8], to: [-1.5, 1.0, 6], look: [0, 0, -6], fov: 50 },
+      build: ({ K, scene }) => { const s = J.bievreOld(K, scene, { dirty: true, bg: 0x9a9478 }); return {}; } },
+    { dur: 3.3, year: '1912', place: 'Paris', amb: 'street', sfx: [[0.5, 'thud'], [1.2, 'thud']],
+      fr: 'Alors on la recouvre. En 1912, <g>elle a disparu.</g>', en: 'So it is covered over. By 1912, it is gone.',
+      cam: { from: [0, 9, 42], to: [0, 7, 36], look: [0, -1, 10], fov: 50 },
+      build: ({ K, scene }) => { const s = J.bievre(K, scene); s.road.visible = true; const lid = K.box(10, 0.12, 60, 0x55575a, 0, 0.06, 0); scene.add(lid); return { update: (t, p) => { const k = K.ease(K.seg(p, 0.1, 0.7)); lid.scale.z = Math.max(0.01, k); lid.position.z = -30 + 30 * k; s.road.visible = false; } }; } },
+    { dur: 3.3, year: '2026', place: 'Sous le 13e', amb: 'street',
+      fr: 'Elle coule toujours… <g>dans le noir.</g>', en: 'It still flows… in the dark.',
+      cam: { from: [0, -1.8, 12], to: [0, -1.9, 8], look: [0, -2.4, -10], fov: 60 },
+      build: ({ K, scene }) => { const s = J.bievre(K, scene, { bg: 0x101010 }); K.pointLight(scene, 0x8ab0c0, 3, 0, -1.4, 0, 10); return {}; } },
+  ],
+  endDur: 3.6,
+  end: { kicker: 'ET TOI ?', q: 'Tu l’entendras <i>en passant</i> ?', send: 'Envoie-le à quelqu’un qui habite <b>dans le 13e</b>.' },
+};
