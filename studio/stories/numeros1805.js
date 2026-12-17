@@ -2,7 +2,7 @@
 // Sources : Wikipédia « Numérotage des immeubles » / « Numérotation des maisons à Paris » (1805 : à partir de la Seine, pairs à droite, impairs à gauche ; numéros rouges pour les rues parallèles à la Seine, noirs pour les perpendiculaires).
 import * as J from './_jan.js';
 export default {
-  id: 'numeros1805',
+  id: 'numeros1805', look: 'cine',
   pin: { icon: 'n°', t: 'Toutes les rues de Paris', s: 'depuis 1805' },
   cover: { tag: 'ÇA A COMMENCÉ À PARIS', title: 'Pourquoi ton numéro<br>est pair', color: '#2f6b45' },
   hook: 'Pairs d’un côté, impairs de l’autre ? <g>Merci 1805.</g>',

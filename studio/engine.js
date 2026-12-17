@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 import * as K from './kit.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const params = new URLSearchParams(location.search);
 const story = (await import(`./stories/${params.get('story')}.js`)).default;
@@ -11,6 +16,25 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = story.exposure ?? 1.05;
 
 const END = story.endDur ?? 4.2;
+let composer = null, rpass = null, grade = null;
+if (story.look === 'cine') {
+  composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(1080, 1920);
+  rpass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera()); composer.addPass(rpass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(540, 960), story.bloom ?? 0.45, 0.55, 0.82));
+  composer.addPass(new OutputPass());
+  grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uWarm: { value: story.warm ?? 0.06 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uWarm; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime*17.0) * 43758.5453); }
+      void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+        c = mix(c, c*c*(3.0-2.0*c), 0.35);
+        float l = dot(c, vec3(0.299,0.587,0.114)); c = mix(vec3(l), c, 1.12);
+        c += vec3(uWarm, uWarm*0.45, -uWarm*0.6) * (1.0 - l);
+        vec2 d = vUv - 0.5; c *= 1.0 - 0.55*dot(d*vec2(1.0,0.75), d*vec2(1.0,0.75))*1.6;
+        c += (h(vUv*1000.0) - 0.5) * 0.035;
+        gl_FragColor = vec4(c, 1.0); }` });
+  composer.addPass(grade);
+}
 let acc = 0;
 const shots = story.shots.map((s, i) => { const o = { ...s, i, start: acc }; acc += s.dur; return o; });
 const total = acc + END;
@@ -101,7 +125,7 @@ window.__frame = async (t) => {
   const ea = K.clamp01((lt - 0.12 - ws.length * per) / 0.25); sub.en.style.opacity = ea; sub.sp.style.opacity = K.clamp01(lt / 0.15);
   // quick dip between shots
   const fl = $('#flash'); fl.style.opacity = Math.max(0, 1 - lt / 0.12) * (s.i === 0 ? 0 : 0.85);
-  renderer.render(sh.scene, sh.camera);
+  if (composer) { rpass.scene = sh.scene; rpass.camera = sh.camera; grade.uniforms.uTime.value = t; composer.render(); } else renderer.render(sh.scene, sh.camera);
 };
 // audio cue list for the mixer
 window.__audio = { total, end: total - END, shots: shots.map(s => ({ start: s.start, dur: s.dur, amb: s.amb ?? 'room', sfx: s.sfx ?? [] })), music: story.music ?? 'tension' };

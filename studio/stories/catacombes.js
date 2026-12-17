@@ -10,7 +10,7 @@ function cemetery(K, scene, o = {}) {
   return {};
 }
 export default {
-  id: 'catacombes',
+  id: 'catacombes', look: 'cine',
   pin: { t: 'Métro Denfert-Rochereau', s: 'Paris 14e' },
   hook: 'Tu passes par <g>Denfert-Rochereau</g> ? Sous tes pieds : <g>6 millions de morts.</g>',
   shots: [

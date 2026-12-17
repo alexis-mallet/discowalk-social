@@ -4,7 +4,7 @@ import * as J from './_jan.js';
 import * as D from './_dec.js';
 function line(K, scene, n = 30) { const meds = []; for (let i = 0; i < n; i++) { const m = K.cyl(0.7, 0.7, 0.05, 0xb08a3e, 0, 0.6, -40 + i * 2.8, 16, { emissive: 0xe2b04a, ei: 0.5 }); meds.push(m); scene.add(m); } return meds; }
 export default {
-  id: 'arago',
+  id: 'arago', look: 'cine',
   pin: { icon: 'N', t: 'Méridien de Paris', s: 'du 18e au 14e' },
   cover: { tag: 'SECRET', title: 'Le rond en bronze<br>sous tes pieds', color: '#b23a2c' },
   hook: 'Regarde tes pieds. Ce rond <g>n’est pas là par hasard.</g>',

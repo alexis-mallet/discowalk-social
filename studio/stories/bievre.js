@@ -3,7 +3,7 @@
 import * as J from './_jan.js';
 import * as D from './_dec.js';
 export default {
-  id: 'bievre',
+  id: 'bievre', look: 'cine',
   pin: { t: 'Métro Les Gobelins', s: 'Paris 13e' },
   hook: 'Tu passes par <g>Les Gobelins</g> ? Une rivière coule <g>sous tes pieds.</g>',
   shots: [

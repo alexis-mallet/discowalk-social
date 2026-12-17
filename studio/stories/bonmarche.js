@@ -12,7 +12,7 @@ function oldShop(K, scene) {
   return { seller, client };
 }
 export default {
-  id: 'bonmarche',
+  id: 'bonmarche', look: 'cine',
   pin: { t: 'Métro Sèvres-Babylone', s: 'Paris 7e' },
   cover: { tag: 'PREMIÈRE MONDIALE', title: 'Le premier<br>grand magasin', color: '#2f6b45' },
   hook: 'Entrer juste pour regarder ? <g>Avant 1852, ça ne se faisait pas.</g>',

@@ -2,7 +2,7 @@
 // Sources : Wikipédia « Point zéro des routes de France » (plaque en bronze posée en 1924 sur le parvis ; distances depuis Paris mesurées à partir de ce point ; légende : y marcher garantit de revenir à Paris).
 import * as J from './_jan.js';
 export default {
-  id: 'pointzero',
+  id: 'pointzero', look: 'cine',
   pin: { icon: '4e', t: 'Parvis de Notre-Dame', s: 'Île de la Cité · Paris 4e' },
   cover: { tag: 'SECRET', title: 'Le point zéro<br>de la France', color: '#b23a2c' },
   hook: 'Toutes les routes de France <g>partent de ce rond.</g>',
