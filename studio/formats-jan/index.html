@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#000"><canvas id=o></canvas>
+<script type=importmap>{"imports":{"three":"./nm/three/build/three.module.js","three/addons/":"./nm/three/examples/jsm/"}}</script>
+<script type=module>const q=new URLSearchParams(location.search);const lib=await import('./lib.js');const d=await(await fetch('t_'+q.get('r')+'.json')).json();lib.setCap(d.cap);const m=await import('./r_'+q.get('r')+'.js');await m.init(d);window.render=t=>{m.render(t)};window.snap=(t,q=.93)=>{m.render(t);return document.getElementById('o').toDataURL('image/jpeg',q)};window.dur=d.dur;render(0);window.ready=true</script>

@@ -1,0 +1,20 @@
+# voix devant, vrais bruitages tres bas. python3 mix.py <id>...
+import sys,json,subprocess
+E={ # (son, plan, decalage, volume, duree max)
+'faux':[('city',0,0,.10,5),('whoosh',0,.25,.22),('pop',1,0,.3),('pop',2,0,.3),('pop',3,0,.3),('hammer',4,.1,.16),('whoosh',5,.1,.35),('boom',6,0,.42),('whoosh2',7,.1,.3),('whoosh2',8,.1,.3),('whoosh2',9,.1,.3),('boom2',10,.1,.3),('rumble',11,.1,.32),('wind',12,0,.16,1.7),('hammer',14,.1,.2),('hammer',14,.5,.16),('whoosh',15,0,.25),('pop',16,.2,.3),('pop',16,.4,.3),('pop',16,.6,.3),('pop',16,.8,.3),('whoosh',17,0,.22)],
+'sacre':[('rumble',0,.3,.42),('whoosh',1,0,.25),('boom',2,0,.25),('hammer',3,.2,.18),('hammer',3,.7,.16),('hammer',3,1.2,.14),('whoosh2',4,0,.25),('hammer',5,.4,.18),('hammer',5,1.1,.15),('whoosh',6,.05,.25),('boom',6,.5,.5),('creak',7,0,.3,1.4),('pop',8,.2,.25),('pop',8,.45,.25),('pop',8,.7,.25),('boom2',9,0,.25),('rumble',10,0,.25,1.8),('rumble',11,.3,.42),('whoosh',13,0,.2),('rumble',14,0,.3)],
+'fil':[('wind',0,0,.34,5.5),('gasp',0,.2,.22),('creak',2,0,.28,1.5),('city',4,0,.10,2.2),('whoosh2',5,0,.2),('creak',6,.5,.26),('city',7,0,.08,2),('wind',9,0,.45,2.4),('creak',10,0,.42,1.3),('whoosh2',11,.4,.22),('gasp',12,0,.28),('whoosh2',13,0,.2),('whoosh',14,0,.25),('boom',15,0,.32),('wind',16,0,.26,3)],
+'murs':[('city',0,0,.16,1.3),('whoosh',0,.9,.3),('boom2',1,.1,.25),('boom',2,0,.3),('rumble',3,0,.25,1.8),('whoosh2',5,0,.25),('rumble',6,.1,.25,1.8),('boom',7,0,.3),('whoosh2',8,0,.2),('pop',9,.2,.28),('pop',9,.5,.28),('pop',9,.8,.28),('boom',10,0,.32),('hammer',11,.2,.18),('hammer',11,.8,.15),('rumble',12,0,.38,1.4),('whoosh2',13,0,.2),('whoosh',14,0,.3),('city',15,0,.18,4.5),('whoosh2',16,.2,.18)],
+'louvre':[('city',0,0,.10,3),('riser',1,-.3,.24),('whoosh',3,0,.28),('whoosh',4,0,.3),('fire',4,.1,.42,4),('fire',6,.3,.36,2),('whoosh',8,0,.3),('city',9,0,.08,2),('whoosh',11,0,.3),('boom',11,.4,.4),('boom2',13,0,.22),('wind',14,0,.18,2),('whoosh2',15,0,.2),('whoosh2',16,0,.2),('rumble',17,.1,.4),('whoosh2',18,0,.18)],
+'gel':[('rumble',0,0,.2),('ice2',0,.8,.4,2.4),('boom',1,0,.28),('pop',2,.4,.28),('hammer',3,.2,.18),('hammer',3,.6,.18),('whoosh',3,1.0,.42),('hammer',4,.3,.22),('hammer',4,.9,.2),('hammer',4,1.4,.18),('pop',5,0,.3),('pop',5,.22,.3),('pop',5,.44,.3),('pop',5,.66,.3),('pop',5,.88,.3),('whoosh2',6,0,.2),('creak',6,1.4,.26,1.5),('hammer',7,.1,.2),('hammer',7,.7,.18),('hammer',7,1.3,.16),('rumble',8,.1,.4,2),('pop',9,.4,.3),('rumble',10,.1,.3,1.7),('hammer',11,.35,.2),('hammer',11,.63,.2),('hammer',11,.91,.2),('hammer',11,1.19,.2),('ice',12,0,.45),('ice2',13,.2,.42,4),('ice',14,.2,.35),('hammer',14,.5,.2),('rumble',15,0,.36),('whoosh',16,.3,.4),('rumble',16,.2,.25,2),('whoosh',17,0,.35)]}
+for r in sys.argv[1:]:
+    d=json.load(open(f't_{r}.json')); C=[c['a'] for c in d['cap']]; T=d['dur']; ev=[e for e in E[r] if e[1]<len(C)]
+    inp=['-i',f'{r}.wav']; f=[]; 
+    for i,e in enumerate(ev,1):
+        s,k,o,v=e[:4]; m=e[4] if len(e)>4 else 9; t=max(0,C[k]+o); inp+=['-i',f'/tmp/sfx/{s}.wav']
+        fo=f',atrim=0:{m},afade=t=out:st={m-.35}:d=0.35' if len(e)>4 else ''
+        f.append(f'[{i}:a]aresample=48000,aformat=channel_layouts=stereo{fo},volume={v},adelay={int(t*1000)}|{int(t*1000)}[s{i}]')
+    n=len(ev); fc=';'.join(f)+f";{''.join(f'[s{i}]' for i in range(1,n+1))}amix={n}:normalize=0,alimiter=limit=0.4:level=0[fx];[0:a]aformat=channel_layouts=stereo,asplit[v][k];[fx][k]sidechaincompress=threshold=0.05:ratio=3:attack=15:release=220[fd];[v][fd]amix=2:normalize=0:duration=longest,apad,atrim=0:{T},afade=t=out:st={T-.35}:d=0.35,volume=1.3,alimiter=limit=0.82:level=0[a]"
+    subprocess.run(['ffmpeg','-v','error','-y',*inp,'-i',f'/tmp/w/cl/{r}.v.mp4','-filter_complex',fc,'-map',f'{n+1}:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(T),f'/tmp/w/cl/{r}.final.mp4'],check=True)
+    o=subprocess.run(['ffmpeg','-i',f'/tmp/w/cl/{r}.final.mp4','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
+    print(r,T,[l.strip() for l in o.split('\n')[-14:] if 'I:' in l or 'Peak:' in l])

@@ -1,0 +1,3 @@
+# patch.sh id i0 i1 : refait un morceau et le recolle
+r=$1;a=$2;b=$3; m=$(((a+b)/2)); python3 render.py clip $r $a $m /tmp/w/cl/p0.$r.mp4 & python3 render.py clip $r $m $b /tmp/w/cl/p1.$r.mp4 & wait
+cd /tmp/w/cl; ffmpeg -v error -y -i $r.v.mp4 -i p0.$r.mp4 -i p1.$r.mp4 -filter_complex "[0:v]split[x][y];[x]trim=end_frame=$a,setpts=PTS-STARTPTS[a];[y]trim=start_frame=$b,setpts=PTS-STARTPTS[b];[a][1:v][2:v][b]concat=4[v]" -map "[v]" -r 30 -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p $r.n.mp4 && mv $r.n.mp4 $r.v.mp4 && echo PATCH $r $(ffprobe -v error -show_entries stream=nb_frames -of csv=p=0 $r.v.mp4)
